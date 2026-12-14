@@ -131,7 +131,7 @@ No shared UI library ([decision](decisions/no-shared-ui-library.md)): each famil
 ## Accessibility
 
 - Every interactive element is reachable and operable by keyboard, with a visible focus and an accessible name.
-- Colour never carries meaning alone. Text meets WCAG AA contrast on its real background.
+- Colour never carries meaning alone. Text meets WCAG AA contrast on its real background. Exception: the decorative marks layer (`.marks`, `aria-hidden`) keeps its colours, and the axe pass does not measure contrast on `.mark` ([decision](decisions/decorative-marks-contrast.md)).
 - The 3D model has a text alternative describing the pose (`POSTERS[state].figure`); HUD charts are decorative: one accessible name each ("animated signal chart, decorative"), their generated values are not read out.
 - Images that carry meaning have alt text; decorative ones have `alt=""`.
 
