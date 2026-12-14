@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T09:20:55.612Z",
+  "reviewed": "2026-12-14T09:27:10.473Z",
   "policy": "7fa0e08d7cb287a3bbdaaf60427c442967b757490b0454ddcf66830c63a696b6",
   "inputs": {
     "AGENTS.md": "bc1b31445ffe8021b8ac05900bc42c9d86668fb5ec54924753d8e32194181747",
@@ -104,28 +104,28 @@
       "kind": "tool",
       "disposition": "implemented",
       "target": ".harness.json",
-      "evidence": "Reconciled v10.9.0 -> v14.1.0: 45 copied files from the tag (13 new, solution-refresh.md removed as solution-only), 19 adapted files merged from the template diff, docs/decisions/ and step-fields.md added; lint, format, unit tests, build, test:legacy, tsc, check:backlog/rules/tooling/conventions/archive-recap pass."
+      "evidence": "Reconciled v10.9.0 -> v14.1.0: 44 copied files changed from the tag (13 new), solution-refresh.md removed (solution stack only, B-129), 20 adapted files (2 new: docs/decisions/README.md, docs/backlog/step-fields.md) merged from the template diff; Dependabot for pinned actions added (owner, 2026-12-14). Fresh-context design review: no blockers."
     },
     {
       "kind": "rule",
       "disposition": "implemented",
       "target": "AGENTS.md",
-      "evidence": "Template rules carried over: UI component reuse, stop started processes, least code / scoped changes / behaviour-keeping refactors, search before new records, ask on two readings; behaviour-checks procedure row."
+      "evidence": "Template rules carried over: UI component reuse, stop started processes, least code / scoped changes / behaviour-keeping refactors, search before new records, ask on two readings; behaviour-checks procedure row. No behaviour run: behaviour.runner is not set."
     },
     {
       "kind": "none",
       "disposition": "no-change",
-      "evidence": "conventions.uiRoles left unset (14.1.0 note): no shared UI library (@voidbrain/bricks) is installed; the site's own parts are listed in STYLE-GUIDE UI families. Adopting the library is the owner's decision."
+      "evidence": "conventions.uiRoles and the UI baseline not adopted: owner decision 2026-12-14, docs/decisions/no-shared-ui-library.md."
     },
     {
       "kind": "none",
       "disposition": "no-change",
-      "evidence": "deps:audit reports unknown locally (npm 11 EALLOWSCRIPTS with project allowScripts); it warns by default and the tool is a copied template file, so a fix belongs to the template."
+      "evidence": "deps:audit reads 'unknown' only on the owner's Mac: ~/.npmrc allow-scripts is refused by npm 11 in a project with its own allowScripts. Local environment, not a template or project issue; CI has no such file."
     },
     {
       "kind": "none",
       "disposition": "no-change",
-      "evidence": "check:tooling suggests core/.github/dependabot.yml; not added, as it opens automated PRs on the owner's repository (owner's choice). Axe CI step skipped: no browser suite. check:rule-load budget warnings come from copied guides (template)."
+      "evidence": "Axe CI step skipped: no browser suite. check:rule-load budget warnings come from copied guides (template)."
     }
   ]
 }

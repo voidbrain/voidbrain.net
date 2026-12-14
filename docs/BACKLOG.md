@@ -246,7 +246,7 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ## Other changes
 
-- 2026-12-14, [#17](https://github.com/voidbrain/voidbrain.net/pull/17): harness reconciled from v10.9.0 to v14.1.0. Copied files match the tag; adapted files merged from the template diff; STYLE-GUIDE "UI families" filled from the site's own parts. Skipped: `conventions.uiRoles` and the UI baseline (no shared UI library installed; owner's choice), `dependabot.yml` (it opens automated PRs), the axe CI step (no browser suite). Verification: local checks pass; CI pending.
+- 2026-12-14, [#17](https://github.com/voidbrain/voidbrain.net/pull/17): harness reconciled from v10.9.0 to v14.1.0. Copied files match the tag; adapted files merged from the template diff; STYLE-GUIDE "UI families" filled from the site's own parts; Dependabot for pinned actions (owner, 2026-12-14). Not adopted: the shared UI library and its baseline ([decision](decisions/no-shared-ui-library.md)); the axe CI step (no browser suite). Review: design-reviewer, fresh context, no blockers; its fixes are in the PR. Verification: CI pending.
 
 ## How to use this file
 

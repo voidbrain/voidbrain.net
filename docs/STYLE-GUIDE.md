@@ -118,13 +118,13 @@ Every HUD piece is a `.hud` frame (2px ink border, caption row) with `role="grou
 
 ## UI families
 
-No shared UI library: the site is one repository, so each family's shared part is its own.
+No shared UI library ([decision](decisions/no-shared-ui-library.md)): each family's shared part is the site's own.
 
 | Family | Shared part | Sizes or variants | Local exceptions (reason) |
 |---|---|---|---|
 | HUD panel | `.hud` frame in `src/styles.scss`, set by each HUD component's host `class: 'hud'`, clock `src/app/hud/clock.ts` | caption row (`caption` input); three per state in `.hud-row` | none |
-| State switch | `.switch` in `src/app/app.html` | one button per state, `aria-pressed` | none |
-| Side panel | `.side` in `src/app/app.html` | left and right neighbour from 1100 px | none |
+| State switch | `.switch` in `src/styles.scss`, used in `src/app/app.html` | one button per state (`aria-pressed`), plus the footer previous and next buttons | none |
+| Side panel | `.side` in `src/styles.scss`, used in `src/app/app.html` | left and right neighbour from 1100 px | none |
 | Poster text (headlines, tags, timeline, links) | `src/app/poster/` | one `@case` per state | none |
 | Marks (barcode, back word, vertical line) | `.marks` layer in `src/app/poster/poster.html` | per state | none |
 
