@@ -20,7 +20,15 @@ test('axe: no serious or critical violation in any state', { tag: '@axe' }, asyn
           .every((a) => a.playState !== 'running'),
       );
     },
-    evaluate: (expression: string) => page.evaluate(expression),
+    evaluate: async (expression: string) => {
+      // The marks layer is pure decoration (aria-hidden) and keeps its colours by the owner's decision
+      // (docs/decisions/decorative-marks-contrast.md): contrast is not measured on `.mark`; every other rule still is.
+      if (expression.startsWith('axe.run('))
+        await page.evaluate(
+          `axe.configure({ rules: [{ id: 'color-contrast', selector: '*:not(.mark)' }] })`,
+        );
+      return page.evaluate(expression);
+    },
   });
   const { failed, text } = axeReport(results);
   expect(failed, text).toBe(false);

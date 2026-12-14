@@ -13,5 +13,6 @@ A choice still open is not a page yet: its options are open entries of a ` ```pr
 | Decision | Date | Status |
 | --- | --- | --- |
 | [No shared UI library](no-shared-ui-library.md) | 2026-12-14 | Current |
+| [Decorative marks keep their colours](decorative-marks-contrast.md) | 2026-12-14 | Current |
 
 List every page here: its link, its date, and Current, Amended or Superseded by a link.

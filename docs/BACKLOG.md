@@ -40,40 +40,6 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ---
 
-### B-002
-
-**A typed `#play/` hash is ignored after load**
-
-| Signal | Priority | Status | Effort |
-|:---:|---|---|---|
-| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
-
-💻 **→ Human action required: No**<br />Verify and close on the green CI of #21 after it merges.
-
-| | |
-|---|---|
-| **Issue** | `stateFromHash` accepts a trailing slash (`#play/` opens play on load), but `fromHash` checks the raw id `play/`, finds no state and ignores the hash change. |
-| **Reproduce** | Open `/#work`, type `#play/` in the address bar: the poster stays on Work. |
-| **Check** | A committed shell test that fails before the fix passes after it: a `hashchange` to `#play/` shows play; in-page anchors such as `#poster-title` still keep the state. |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-**Next action / closure evidence:** fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): both hash paths use `hashId` from `core/states.ts`; the failing test was committed first (`37c4b47`). Every check is automated, so the merged PR's green CI verifies it. Before: found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-2), by reading `src/app/app.ts` against `src/app/core/states.ts`.
-
-**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
-
-| Field | Value |
-|---|---|
-| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "follows a typed state hash with a trailing slash (B-002)", failing before the fix |
-| Opened | 2026-12-14 |
-| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); CI · Pending (#21) |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
 ### F-002
 
 **Old URLs and legacy folders keep working**
@@ -278,15 +244,49 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ---
 
+### F-008
+
+**Security headers for the new page**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
+
+🧑 **→ Human action required: Procedure**<br />After the deploy (F-007), check the headers on the live page as [DESIGN, Legacy paths](DESIGN.md#legacy-paths) point 6 lists them.
+
+| | |
+|---|---|
+| **Issue** | The page sent no Content-Security-Policy, `Referrer-Policy` or `nosniff` header (full audit of 2026-12-14, proposal P-1, accepted by the owner the same day). |
+| **Reproduce** | `npm run build && npm run test:legacy`; after deploy, `curl -sI https://www.voidbrain.net/`. |
+| **Check** | `/`, `/index.html` and `/404.html` send the CSP, `Referrer-Policy` and `nosniff`; the bundles send `nosniff`; legacy folders' pages and `/old/` send none of them, and a 404 anywhere (the new 404 page) sends the CSP; the page loads in a browser with no CSP violation, the 3D figure included; the same on the live host. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** built 2026-12-14 in [#22](https://github.com/voidbrain/voidbrain.net/pull/22): headers in `public/.htaccess` keyed on the request path; critical CSS inlining off, so the page has no inline script; `test:legacy` checks the headers present and absent (133 requests; a mutation that sent them everywhere failed 3 cases). Headless Chrome against the local Apache: Play rendered with the three.js canvas, no CSP violation (a planted inline script was refused, so violations are reported). Review: design-reviewer, fresh context, no blockers; its two should-fix items (whole-policy assertions, 404 responses tested and documented) and the `.glb` note are in #22. Next: the live check after deploy.
+
+**Estimates:** Small remaining effort: the owner's live check. Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#22](https://github.com/voidbrain/voidbrain.net/pull/22); [audit](audits/2026-12-14-full.md) P-1 |
+| Opened | 2026-12-14 |
+| Verification | Apache · 2026-12-14 · 133 requests passed (macOS httpd); Browser · 2026-12-14 · headless Chrome, no CSP violation; Live · Pending (F-007) |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
 ### F-009
 
 **Browser test suite with an axe pass**
 
 | Signal | Priority | Status | Effort |
 |:---:|---|---|---|
-| 🔴 | 🔹 P3 | Open | 🟢 Small |
+| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
 
-🧑 **→ Human action required: Decision**<br />The axe pass fails on one decorative mark (white `NO_REAL_DATA` on the green work ground, desktop): move or recolour that mark, or let axe skip the decorative marks layer.
+💻 **→ Human action required: No**<br />Verify on the green CI of #23 (jobs `check` and `e2e`) after it merges.
 
 | | |
 |---|---|
@@ -297,15 +297,15 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** built 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): Playwright 1.66 against `ng serve --configuration production`, desktop and Pixel 7 Chromium; `e2e/site.spec.ts` with the axe pass per state (`tools/axe-routes.mjs`, after the switch slide settles), buttons, hash and back button, arrow keys, real touch swipes through CDP, the figure loading with no console error; CI job `e2e` after `check`. Locally 8 pass, 3 skip by device; the axe pass fails on desktop `/#work`: the decorative mark `NO_REAL_DATA` (white on `#a6ff00`, 1.24:1, 7 px), in the `aria-hidden` marks layer. WCAG 1.4.3 exempts pure decoration, axe does not, and AGENTS asks every page to pass axe: the owner decides. A browser test for B-001's scroll then drag was dropped: it passed without the fix too (Chrome cancels no pointer on a synthetic vertical pan), so it proved nothing.
+**Next action / closure evidence:** built 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): Playwright 1.66 against `ng serve --configuration production`, desktop and Pixel 7 Chromium; `e2e/site.spec.ts` with the axe pass per state (`tools/axe-routes.mjs`, after the switch slide settles), buttons, hash and back button, arrow keys, real touch swipes through CDP, the figure loading with no console error; CI job `e2e` after `check`. Locally 8 pass, 3 skip by device; the axe pass fails on desktop `/#work`: the decorative mark `NO_REAL_DATA` (white on `#a6ff00`, 1.24:1, 7 px), in the `aria-hidden` marks layer. Owner, 2026-12-14: "Leave it as it is": the marks keep their colours and the axe pass does not measure contrast on `.mark` ([decision](decisions/decorative-marks-contrast.md)); locally 9 pass, 3 skip by device. A browser test for B-001's scroll then drag was dropped: it passed without the fix too (Chrome cancels no pointer on a synthetic vertical pan), so it proved nothing.
 
-**Estimates:** Small remaining effort: the contrast change once decided, then CI. Estimated 2026-12-14; not acceptance evidence.
+**Estimates:** Small remaining effort: the CI run. Estimated 2026-12-14; not acceptance evidence.
 
 | Field | Value |
 |---|---|
 | PR / evidence | [#23](https://github.com/voidbrain/voidbrain.net/pull/23); [audit](audits/2026-12-14-full.md) P-2 |
 | Opened | 2026-12-14 |
-| Verification | Browser · 2026-12-14 · local Chromium: 8 passed, 1 axe failure (desktop `/#work`); CI · Pending |
+| Verification | Browser · 2026-12-14 · local Chromium: 9 passed, 3 skipped by device (after the owner's decision; before it, 1 axe failure on desktop `/#work`); CI · Pending |
 | Reviewed | 2026-12-14 |
 
 </details>
