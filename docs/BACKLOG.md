@@ -1,10 +1,78 @@
 # voidbrain.net backlog
 
-Current work ledger, reviewed 14 December 2026 against main `903014a`: #1–#11, #14, #17 and #18 merged, each with green CI; #12, #13, #15 and #16 open. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
+Current work ledger, reviewed 14 December 2026 against main `2760978`: #1–#11, #14 and #17–#19 merged, each with green CI; full audit in #20; #12, #13, #15 and #16 open. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, in ID order; priority is in each record.
+
+### B-001
+
+**A HUD drag after a scroll can switch the poster on touch screens**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔴 | 🔶 P2 | Open | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Write the failing shell test, then clear the stale swipe in `src/app/app.ts`.
+
+| | |
+|---|---|
+| **Issue** | The stage keeps its swipe start after a `pointercancel` (a touch the browser took for a scroll). A HUD piece stops its own `pointerdown` but not its `pointerup`, which completes the stale swipe and switches the poster. |
+| **Reproduce** | In `app.spec.ts`: touch `pointerdown` on `.sheet`, `pointercancel`, then on `vb-wire-cube` a `pointerdown` at x 200 and `pointerup` at x 120: the poster goes from Work to Play. On a phone: scroll the poster, then drag a HUD piece sideways. |
+| **Check** | A committed shell test that fails before the fix passes after it; a swipe still switches; a HUD drag never does; on a real phone, scrolling then dragging the cube keeps the poster. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-1), confirmed with a throwaway jsdom test (not committed). Fix: reset `swipeStart` on `pointercancel` and complete a swipe only for the pointer that started it. Not yet seen on a device.
+
+**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); Test: to write first |
+| Opened | 2026-12-14 |
+| Verification | Unit (jsdom probe) · 2026-12-14 · reproduced; Real-device · Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### B-002
+
+**A typed `#play/` hash is ignored after load**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔴 | 🔹 P3 | Open | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Write the failing shell test, then normalise the hash in `fromHash` as `stateFromHash` does.
+
+| | |
+|---|---|
+| **Issue** | `stateFromHash` accepts a trailing slash (`#play/` opens play on load), but `fromHash` checks the raw id `play/`, finds no state and ignores the hash change. |
+| **Reproduce** | Open `/#work`, type `#play/` in the address bar: the poster stays on Work. |
+| **Check** | A committed shell test that fails before the fix passes after it: a `hashchange` to `#play/` shows play; in-page anchors such as `#poster-title` still keep the state. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-2), by reading `src/app/app.ts` against `src/app/core/states.ts`.
+
+**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); Test: to write first |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
 
 ### F-002
 
@@ -201,7 +269,7 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (remote `origin` = `voidbrain/voidbrain.net`); [#14](https://github.com/voidbrain/voidbrain.net/pull/14) (FTPS workflows); [evidence archive](archive/evidence-2026.md#f-007) (moved in [#19](https://github.com/voidbrain/voidbrain.net/pull/19)) |
+| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (remote `origin` = `voidbrain/voidbrain.net`); [#14](https://github.com/voidbrain/voidbrain.net/pull/14) (FTPS workflows); [evidence archive](archive/evidence-2026.md#f-007) |
 | Opened | 2026-11-24 |
 | Verification | CI · 2026-12-14 · green on every merged PR (#1–#11, #14, #17, #18); Deploy · Pending; Branch protection · Pending |
 | Reviewed | 2026-12-14 |

@@ -1,14 +1,14 @@
 {
  "src/app/": {
-  "lines": 55.5,
-  "statements": 59.3,
-  "branches": 63.2,
-  "functions": 63.6
+  "lines": 60.5,
+  "statements": 61.8,
+  "branches": 58.7,
+  "functions": 58.6
  },
  "all": {
-  "lines": 55.4,
-  "statements": 59.1,
-  "branches": 63.2,
-  "functions": 63.2
+  "lines": 60.4,
+  "statements": 61.7,
+  "branches": 58.7,
+  "functions": 58.4
  }
 }
