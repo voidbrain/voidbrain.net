@@ -12,9 +12,9 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Signal | Priority | Status | Effort |
 |:---:|---|---|---|
-| 🔴 | 🔶 P2 | Open | 🟢 Small |
+| 🟡 | 🔶 P2 | Implemented | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Write the failing shell test, then clear the stale swipe in `src/app/app.ts`.
+🧑 **→ Human action required: Procedure**<br />On a phone, scroll the poster, then drag the cube sideways: the poster must stay ([Run it](../README.md#run-it), or the live site after deploy).
 
 | | |
 |---|---|
@@ -25,15 +25,15 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-1), confirmed with a throwaway jsdom test (not committed). Fix: reset `swipeStart` on `pointercancel` and complete a swipe only for the pointer that started it. Not yet seen on a device.
+**Next action / closure evidence:** fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): the stage drops its swipe on `pointercancel` and completes one only for the pointer that started it; the failing test was committed first (`37c4b47`). Next: the real-phone check. Before: found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-1), confirmed with a throwaway jsdom test (not committed). Fix: reset `swipeStart` on `pointercancel` and complete a swipe only for the pointer that started it. Not yet seen on a device.
 
 **Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); Test: to write first |
+| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "never completes a cancelled swipe with a HUD drag (B-001)", failing before the fix |
 | Opened | 2026-12-14 |
-| Verification | Unit (jsdom probe) · 2026-12-14 · reproduced; Real-device · Pending |
+| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); Real-device · Pending |
 | Reviewed | 2026-12-14 |
 
 </details>
@@ -46,9 +46,9 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Signal | Priority | Status | Effort |
 |:---:|---|---|---|
-| 🔴 | 🔹 P3 | Open | 🟢 Small |
+| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Write the failing shell test, then normalise the hash in `fromHash` as `stateFromHash` does.
+💻 **→ Human action required: No**<br />Verify and close on the green CI of #21 after it merges.
 
 | | |
 |---|---|
@@ -59,15 +59,15 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-2), by reading `src/app/app.ts` against `src/app/core/states.ts`.
+**Next action / closure evidence:** fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): both hash paths use `hashId` from `core/states.ts`; the failing test was committed first (`37c4b47`). Every check is automated, so the merged PR's green CI verifies it. Before: found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-2), by reading `src/app/app.ts` against `src/app/core/states.ts`.
 
 **Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); Test: to write first |
+| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "follows a typed state hash with a trailing slash (B-002)", failing before the fix |
 | Opened | 2026-12-14 |
-| Verification | Pending |
+| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); CI · Pending (#21) |
 | Reviewed | 2026-12-14 |
 
 </details>

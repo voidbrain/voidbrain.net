@@ -31,7 +31,7 @@ How the page behaves:
 - One state is shown at a time. The current state is in the URL hash (`/#work`, `/#play`, `/#sleep`; no hash or an unknown one opens work), so it can be linked and the back button works.
 - Focus: the skip link focuses the poster heading without touching the hash; when the poster that holds focus is replaced, focus moves to the new heading. In-page anchors never change the state, only `#work`, `#play`, `#sleep` or no hash do.
 - Switching slides the sheet in from the side it comes from (from the right going forward, from the left going back).
-- Switching: the three buttons in the top bar, the ← → buttons in the bottom bar, the side sheets on wide screens, the arrow keys anywhere (unless a focused HUD piece uses them), and a horizontal swipe on touch screens. The figure blends to its new pose. With `prefers-reduced-motion` all of this is a cut.
+- Switching: the three buttons in the top bar, the ← → buttons in the bottom bar, the side sheets on wide screens, the arrow keys anywhere (unless a focused HUD piece uses them), and a horizontal swipe on touch screens (a HUD drag or a touch the browser turned into a scroll never counts as one, B-001). The figure blends to its new pose. With `prefers-reduced-motion` all of this is a cut.
 - The self-model loads lazily (`@defer` on idle, or after 2.5 s at the latest), so the first paint never waits for three.js. Until then, or without WebGL, an ink silhouette stands in.
 
 ## HUD components

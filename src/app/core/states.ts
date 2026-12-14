@@ -9,9 +9,14 @@ export function isStateId(value: string): value is StateId {
   return (STATES as readonly string[]).includes(value);
 }
 
+/** The id a URL hash carries: no `#`, no trailing slashes, lower case (`#PLAY/` → `play`). */
+export function hashId(hash: string): string {
+  return hash.replace(/^#/, '').replace(/\/+$/, '').trim().toLowerCase();
+}
+
 /** The state a URL hash names (`#play`, `play`, `#PLAY/`), or the default for anything else. */
 export function stateFromHash(hash: string): StateId {
-  const id = hash.replace(/^#/, '').replace(/\/+$/, '').trim().toLowerCase();
+  const id = hashId(hash);
   return isStateId(id) ? id : DEFAULT_STATE;
 }
 

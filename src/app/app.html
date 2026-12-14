@@ -13,7 +13,12 @@
 </header>
 <div class="hazard" aria-hidden="true"></div>
 
-<main class="stage" (pointerdown)="onPointerDown($event)" (pointerup)="onPointerUp($event)">
+<main
+  class="stage"
+  (pointerdown)="onPointerDown($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerCancel()"
+>
   <!-- the neighbouring posters peek in on wide screens; the switcher above is the accessible way to them -->
   <button
     type="button"

@@ -72,6 +72,34 @@ describe('App shell', () => {
     expect(title(el)).toBe('Play');
   });
 
+  it('follows a typed state hash with a trailing slash (B-002)', async () => {
+    const { fixture, el } = await render();
+    doc.defaultView!.history.replaceState(null, '', '/#play/');
+    doc.defaultView!.dispatchEvent(new HashChangeEvent('hashchange'));
+    await fixture.whenStable();
+    expect(title(el)).toBe('Play');
+  });
+
+  it('never completes a cancelled swipe with a HUD drag (B-001)', async () => {
+    const { fixture, el } = await render();
+    const touch = (type: string, x: number, y: number) =>
+      new PointerEvent(type, { bubbles: true, clientX: x, clientY: y, pointerType: 'touch' });
+    const sheet = el.querySelector('.sheet')!;
+    sheet.dispatchEvent(touch('pointerdown', 300, 400));
+    sheet.dispatchEvent(touch('pointercancel', 300, 300)); // the browser took the touch for a scroll
+    const cube = el.querySelector<HTMLElement>('vb-wire-cube')!;
+    cube.dispatchEvent(touch('pointerdown', 200, 400));
+    cube.dispatchEvent(touch('pointerup', 120, 400));
+    await fixture.whenStable();
+    expect(title(el)).toBe('Work');
+
+    // a real swipe on the stage still switches
+    sheet.dispatchEvent(touch('pointerdown', 300, 400));
+    sheet.dispatchEvent(touch('pointerup', 200, 400));
+    await fixture.whenStable();
+    expect(title(el)).toBe('Play');
+  });
+
   it('keeps the state when the skip link or another in-page anchor changes the hash', async () => {
     const { fixture, el } = await render('/#play');
     el.querySelector<HTMLAnchorElement>('.skip-link')!.click();
