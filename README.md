@@ -14,6 +14,7 @@ npm start                    # dev server at http://localhost:4200/
 npm test -- --watch=false    # unit tests (Vitest)
 npm run build                # static files in dist/voidbrain-net/browser/
 npm run test:legacy          # after the build: old URLs and folders on a real Apache
+npm run e2e                  # browser suite (Playwright; once: npx playwright install chromium)
 ```
 
 ## Deploying

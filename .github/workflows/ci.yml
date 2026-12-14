@@ -1,7 +1,7 @@
 name: CI
 
 # Every pull request and every push to main: the harness checks, lint, unit tests, type check, build.
-# No browser (Playwright) suite yet: add an e2e job from the harness template when one exists.
+# The browser suite (Playwright, F-009) runs in the e2e job after check.
 # tools/ci-status.mjs reads this workflow by its name (CI); keep it.
 on:
   pull_request:
@@ -151,3 +151,36 @@ jobs:
           if test -f tools/backlog-queue.mjs; then
             node tools/backlog-queue.mjs --check
           fi
+
+  e2e:
+    # Browser suite (F-009): the axe pass per state first, then the rest (desktop and phone Chromium).
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      # The axe pass per route (docs/agents/angular.md, "Accessibility Requirements"): tests tagged @axe. An axe failure
+      # skips the other browser tests, so the uploaded report is the failing step's.
+      - name: Accessibility (axe per route)
+        run: npx playwright test --grep @axe --pass-with-no-tests --workers=1
+
+      - name: Browser tests
+        run: npx playwright test --grep-invert @axe --pass-with-no-tests --workers=1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
