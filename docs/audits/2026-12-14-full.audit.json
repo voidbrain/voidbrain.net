@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-14T10:14:49.000Z",
+  "baseline": "2760978731cbb72f96fc724ccf0303aa608dd41d",
+  "report": "docs/audits/2026-12-14-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "lint, strict tsc, `check:conventions` (23 files, no unused exports) clean; the self-model cancels its frame, removes listeners, disconnects observers, disposes GPU resources and removes its canvas; every HUD piece uses the shared `.hud` frame and clock; one confirmed defect (A-1)",
+      "limits": "HUD components other than the two read in full were scanned, not traced line by line"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "state model, hash handling, swipe and arrow-key paths traced across `app.ts` and `core/states.ts`; HUD keys stop propagation so they never switch the poster; one minor inconsistency (A-2)",
+      "limits": "No browser: pointer capture and touch scrolling are reasoned and unit-tested in jsdom, not observed on a device"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "39 unit tests pass; coverage lines 60.4 %, branches 58.7 % (down from 63.2 % at the last baseline: the pieces added in #2 and #11 brought untested pointer and key handlers); the HUD interaction handlers are the least covered (topo map 38.9 % branches, wire cube 45.5 %); self-model 0.5 % (WebGL, untestable in jsdom); no browser suite (A-4)",
+      "limits": "Coverage measures what ran, not what is asserted"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "every local link in the non-archive docs resolves; README, DESIGN, STYLE-GUIDE and AGENTS match the code read; drift found: coverage baseline from before #2 (refreshed here), impact row said 119 Apache requests where there are 122 (fixed here), README deploy text still FTPS (F-007, owner decision pending)",
+      "limits": "Prose checked against the code read, not every sentence against every file"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "reconciled to v14.1.0 today in #17 (fresh-context review, no blockers); `check-harness`: copied files match the tag; `check:rules`, `check:tooling`, `check:backlog`, `check:archive-recap`, maintenance check pass; `check:rule-load` warns that 12 triggers pass 5,000 tokens, all in copied guides (the template's)",
+      "limits": "No behaviour run: `behaviour.runner` is not set"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "no secrets in the tree (`git grep` for credential patterns; the deploy workflows only reference repository secrets); `npm audit`: 3 dev-only advisories (cross-spawn critical on Windows, css-what moderate, minimatch low), fixed here by a lockfile-only `npm audit fix`, now 0; production dependencies clean; `.htaccess` refuses dotfiles everywhere, drops `X-Powered-By`, sends no `nosniff`, `Referrer-Policy` or CSP (proposal P-1); public text holds only the public links the owner chose",
+      "limits": "No live header or TLS scan; the deploy workflows never ran against the host"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "CI green on every merged PR (#1–#11, #14, #17–#19); production build 202.96 kB initial (58.54 kB transferred), self-model lazy 551.57 kB (115.26 kB); `test:legacy` 122 requests pass; live host: `voidbrain.net` redirects to `www.voidbrain.net`, which still serves the old PHP home page (A-3)",
+      "limits": "Not released, so no live check of the new page; the canonical `https://voidbrain.net/` in `index.html` differs from the live `www` host (open PR #15 addresses it)"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "all six active records read against merged CI and acceptance (reconciled in #19 today); no duplicate IDs, no overlapping open steps; F-003, F-005, F-006 wait on the owner's look since 2026-11-24, F-004 on the model, F-002 and F-007 on the deploy decision; four open PRs (#12, #13, #15, #16) unmerged for about three weeks",
+      "limits": "Open PRs not reviewed here"
+    }
+  },
+  "findings": [
+    {
+      "id": "A-1",
+      "text": "Stale swipe after pointercancel: a HUD drag can switch the poster on touch screens (B-001).",
+      "evidence": "src/app/app.ts"
+    },
+    {
+      "id": "A-2",
+      "text": "A typed #play/ hash is ignored, though #play/ opens play on load (B-002).",
+      "evidence": "src/app/app.ts"
+    },
+    {
+      "id": "A-3",
+      "text": "The new page is not deployed: www.voidbrain.net serves the old site (F-007).",
+      "evidence": "https://www.voidbrain.net/"
+    },
+    {
+      "id": "A-4",
+      "text": "No browser or axe suite; HUD interactions tested only in jsdom (proposal P-2).",
+      "evidence": null
+    },
+    {
+      "id": "A-5",
+      "text": "Three dev-only npm advisories fixed by npm audit fix in the audit PR.",
+      "evidence": "package-lock.json"
+    },
+    {
+      "id": "A-6",
+      "text": "Stale coverage baseline and impact-row request count fixed in the audit PR.",
+      "evidence": "docs/agents/coverage.md"
+    }
+  ]
+}
