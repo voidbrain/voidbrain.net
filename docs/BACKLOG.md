@@ -244,40 +244,6 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ---
 
-### F-009
-
-**Browser test suite with an axe pass**
-
-| Signal | Priority | Status | Effort |
-|:---:|---|---|---|
-| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
-
-💻 **→ Human action required: No**<br />Verify on the green CI of #23 (jobs `check` and `e2e`) after it merges.
-
-| | |
-|---|---|
-| **Issue** | Pointer, touch, rendering and accessibility were tested only in jsdom, and the harness's axe step had no suite to run (full audit of 2026-12-14, proposal P-2, accepted by the owner the same day). |
-| **Reproduce** | `npx playwright install chromium`, then `npm run e2e`; CI job `e2e`. |
-| **Check** | CI runs the `@axe` tests and then the browser tests, green, in desktop and phone Chromium; the axe pass covers every state; switching, touch swipes and the figure's loading are tested in a real browser. |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-**Next action / closure evidence:** built 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): Playwright 1.66 against `ng serve --configuration production`, desktop and Pixel 7 Chromium; `e2e/site.spec.ts` with the axe pass per state (`tools/axe-routes.mjs`, after the switch slide settles), buttons, hash and back button, arrow keys, real touch swipes through CDP, the figure loading with no console error; CI job `e2e` after `check`. Locally 8 pass, 3 skip by device; the axe pass fails on desktop `/#work`: the decorative mark `NO_REAL_DATA` (white on `#a6ff00`, 1.24:1, 7 px), in the `aria-hidden` marks layer. Owner, 2026-12-14: "Leave it as it is": the marks keep their colours and the axe pass does not measure contrast on `.mark` ([decision](decisions/decorative-marks-contrast.md)); locally 9 pass, 3 skip by device. A browser test for B-001 was dropped: it passed without the fix too (DESIGN, "Tests").
-
-**Estimates:** Small remaining effort: the CI run. Estimated 2026-12-14; not acceptance evidence.
-
-| Field | Value |
-|---|---|
-| PR / evidence | [#23](https://github.com/voidbrain/voidbrain.net/pull/23); [audit](audits/2026-12-14-full.md) P-2 |
-| Opened | 2026-12-14 |
-| Verification | Browser · 2026-12-14 · local Chromium: 9 passed, 3 skipped by device (after the owner's decision; before it, 1 axe failure on desktop `/#work`); CI · Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
 ## Other changes
 
 - 2026-12-14, [#17](https://github.com/voidbrain/voidbrain.net/pull/17): harness reconciled from v10.9.0 to v14.1.0. Copied files match the tag; adapted files merged from the template diff; STYLE-GUIDE "UI families" filled from the site's own parts; Dependabot for pinned actions (owner, 2026-12-14). Not adopted: the shared UI library and its baseline ([decision](decisions/no-shared-ui-library.md)); the axe CI step (no browser suite). Review: design-reviewer, fresh context, no blockers; its fixes are in the PR. Verification: CI green, merged 2026-12-14; Dependabot's first PR, [#18](https://github.com/voidbrain/voidbrain.net/pull/18) (`setup-node` v7.2.0 in `deploy.yml`), merged with green CI.

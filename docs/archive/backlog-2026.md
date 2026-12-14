@@ -9,11 +9,45 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 2 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 2 | 2 |
 <!-- archive-recap:end -->
 
 <a id="archive-week-2026-12-14"></a>
 ## Closed 2026-12-14
+
+### F-009
+
+**Browser test suite with an axe pass**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | 🔹 P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed: built in #23, verified by its green CI on `main`.
+
+| | |
+|---|---|
+| **Issue** | Pointer, touch, rendering and accessibility were tested only in jsdom, and the harness's axe step had no suite to run (full audit of 2026-12-14, proposal P-2, accepted by the owner the same day). |
+| **Reproduce** | `npx playwright install chromium`, then `npm run e2e`; CI job `e2e`. |
+| **Check** | CI runs the `@axe` tests and then the browser tests, green, in desktop and phone Chromium; the axe pass covers every state; switching, touch swipes and the figure's loading are tested in a real browser. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14 in [#24](https://github.com/voidbrain/voidbrain.net/pull/24): #23 merged, and CI on `main` (run 49318691149) passed `check` and `e2e`: the axe pass 2 passed (one per device, every state), the browser tests 7 passed and 3 skipped by device. Before: built 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): Playwright 1.66 against `ng serve --configuration production`, desktop and Pixel 7 Chromium; `e2e/site.spec.ts` with the axe pass per state (`tools/axe-routes.mjs`, after the switch slide settles), buttons, hash and back button, arrow keys, real touch swipes through CDP, the figure loading with no console error; CI job `e2e` after `check`. Locally 8 pass, 3 skip by device; the axe pass fails on desktop `/#work`: the decorative mark `NO_REAL_DATA` (white on `#a6ff00`, 1.24:1, 7 px), in the `aria-hidden` marks layer. Owner, 2026-12-14: "Leave it as it is": the marks keep their colours and the axe pass does not measure contrast on `.mark` ([decision](../decisions/decorative-marks-contrast.md)); locally 9 pass, 3 skip by device. A browser test for B-001 was dropped: it passed without the fix too (DESIGN, "Tests").
+
+**Estimates:** Small remaining effort: the CI run (done). Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#23](https://github.com/voidbrain/voidbrain.net/pull/23); [#24](https://github.com/voidbrain/voidbrain.net/pull/24) (closure); [audit](../audits/2026-12-14-full.md) P-2 |
+| Opened | 2026-12-14 |
+| Verification | Browser · 2026-12-14 · local Chromium: 9 passed, 3 skipped by device (after the owner's decision; before it, 1 axe failure on desktop `/#work`); CI · 2026-12-14 · `main` after #23: axe 2 passed; browser 7 passed, 3 skipped by device |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
 
 ### B-001
 
