@@ -246,6 +246,8 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ## Other changes
 
+- 2026-12-14, [#17](https://github.com/voidbrain/voidbrain.net/pull/17): harness reconciled from v10.9.0 to v14.1.0. Copied files match the tag; adapted files merged from the template diff; STYLE-GUIDE "UI families" filled from the site's own parts. Skipped: `conventions.uiRoles` and the UI baseline (no shared UI library installed; owner's choice), `dependabot.yml` (it opens automated PRs), the axe CI step (no browser suite). Verification: local checks pass; CI pending.
+
 ## How to use this file
 
 | Status | Requirements | Next statuses and conditions | Priority cue |
@@ -259,4 +261,4 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 Follow [Backlog rules](BACKLOG-RULES.md) for updating records, reconciling PR/CI evidence, stale-state review, closure/archiving, human dependencies and table validation. Preserve stable IDs and existing user edits.
 
-Each item shows its ID and title, a summary table (status with its colour, priority, effort size; with source-owned records also remaining time, Depends on, Unlocks and Procedures and Decisions, 🧑 where the record or one of its ready steps waits on that kind of human action), the human or next action, and Issue / Reproduce / Check. Expand the closed details for next actions, estimate rationale, PR history, dates and verification. Effort, from the remaining agent hours (owner time apart): 🟢 Small ≤1 h · 🟡 Medium ≤4 h · 🔴 Large ≤8 h · 🟣 Very large more; work still estimated in days: 🟢 Small ≤1 day · 🟡 Medium 2–3 days · 🔴 Large ≥4 days. Status and verification evidence describe progress; effort is an estimate of work still required. A `---` line ends every item.
+Each item shows its ID and title, a summary table (status with its colour, priority, effort size; with source-owned records also remaining time, Depends on, Unlocks and Procedures and Decisions, 🧑 where the record or one of its ready steps waits on that kind of human action, ⏳ before the face while that owner step still waits on earlier steps (B-156); an answered decision that outlives its record gets a page in [docs/decisions/](decisions/README.md)), the human or next action, and Issue / Reproduce / Check. Expand the closed details for next actions, estimate rationale, PR history, dates and verification. Effort, from the remaining agent hours (owner time apart): 🟢 Small ≤1 h · 🟡 Medium ≤4 h · 🔴 Large ≤8 h · 🟣 Very large more; work still estimated in days: 🟢 Small ≤1 day · 🟡 Medium 2–3 days · 🔴 Large ≥4 days. Status and verification evidence describe progress; effort is an estimate of work still required. A `---` line ends every item.

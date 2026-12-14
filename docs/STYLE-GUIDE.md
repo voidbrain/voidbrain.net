@@ -116,6 +116,18 @@ Layout: top bar, hazard stripe, the stage, hazard stripe, bottom bar. The stage 
 
 Every HUD piece is a `.hud` frame (2px ink border, caption row) with `role="group"`, `aria-roledescription="decorative animation"`, `tabindex="0"` and a label saying "decorative" plus its keys; its own arrow keys do not switch the state. Decorative only: see [design](DESIGN.md#hud-components).
 
+## UI families
+
+No shared UI library: the site is one repository, so each family's shared part is its own.
+
+| Family | Shared part | Sizes or variants | Local exceptions (reason) |
+|---|---|---|---|
+| HUD panel | `.hud` frame in `src/styles.scss`, set by each HUD component's host `class: 'hud'`, clock `src/app/hud/clock.ts` | caption row (`caption` input); three per state in `.hud-row` | none |
+| State switch | `.switch` in `src/app/app.html` | one button per state, `aria-pressed` | none |
+| Side panel | `.side` in `src/app/app.html` | left and right neighbour from 1100 px | none |
+| Poster text (headlines, tags, timeline, links) | `src/app/poster/` | one `@case` per state | none |
+| Marks (barcode, back word, vertical line) | `.marks` layer in `src/app/poster/poster.html` | per state | none |
+
 ## Accessibility
 
 - Every interactive element is reachable and operable by keyboard, with a visible focus and an accessible name.

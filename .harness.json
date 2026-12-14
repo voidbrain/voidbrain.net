@@ -1,9 +1,9 @@
 {
   "template": {
-    "path": "~/Projects/project-harness",
+    "path": "~/Projects/NERV/project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "10.9.0",
+  "version": "14.1.0",
   "stacks": [
     "core",
     "angular"
@@ -64,12 +64,24 @@
     "docs/agents/claims.md": "core/docs/agents/claims.md",
     "docs/agents/rule-review.md": "core/docs/agents/rule-review.md",
     "docs/agents/mcp-commands.md": "core/docs/agents/mcp-commands.md",
-    "docs/agents/solution-refresh.md": "core/docs/agents/solution-refresh.md",
     "docs/agents/audit-findings.md": "core/docs/agents/audit-findings.md",
     "docs/agents/work-usage-sources.md": "core/docs/agents/work-usage-sources.md",
     "docs/agents/work-usage-effectiveness.md": "core/docs/agents/work-usage-effectiveness.md",
     "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
-    "tools/check-conventions.mjs": "angular/tools/check-conventions.mjs"
+    "tools/check-conventions.mjs": "angular/tools/check-conventions.mjs",
+    "tools/check-conflict-markers.mjs": "core/tools/check-conflict-markers.mjs",
+    "tools/check-pr-record.mjs": "core/tools/check-pr-record.mjs",
+    "tools/install-deps.mjs": "core/tools/install-deps.mjs",
+    "tools/check-source-sizes.mjs": "core/tools/check-source-sizes.mjs",
+    "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
+    "tools/dependency-audit.mjs": "core/tools/dependency-audit.mjs",
+    "tools/new.mjs": "core/tools/new.mjs",
+    "tools/overlap.mjs": "core/tools/overlap.mjs",
+    "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
+    "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
+    "docs/agents/behaviour-checks.md": "core/docs/agents/behaviour-checks.md",
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
+    "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs"
   },
   "forked": {},
   "freshness": {
@@ -228,7 +240,9 @@
     "docs/DESIGN.md": "core/docs/DESIGN.md",
     ".prettierrc.json": "core/.prettierrc.json",
     ".prettierignore": "core/prettierignore.txt",
-    ".gitattributes": "core/gitattributes.txt"
+    ".gitattributes": "core/gitattributes.txt",
+    "docs/decisions/README.md": "core/docs/decisions/README.md",
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -277,7 +291,12 @@
       "docs/agents/work-usage-launch.md",
       "tools/work-usage.mjs",
       "tools/usage-launch.mjs",
-      "docs/agents/angular.md"
+      "docs/agents/angular.md",
+      "docs/backlog/step-fields.md",
+      "docs/agents/behaviour-checks.md",
+      "docs/agents/audit-outputs.md",
+      "docs/agents/parallel-work-landing.md",
+      "docs/agents/parallel-work-queues.md"
     ]
   },
   "audit": {
