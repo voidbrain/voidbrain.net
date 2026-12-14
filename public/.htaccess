@@ -14,6 +14,17 @@ ErrorDocument 404 /404.html
   <FilesMatch "^(index|404)\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # Security headers for the new page only, by path: legacy folders and /old/ have their own index.html files and
+  # inline scripts, and keep the server default (F-008). Styles allow 'unsafe-inline' because Angular adds component
+  # styles as <style> elements; scripts are only the page's own bundles (critical CSS inlining is off for this).
+  <If "%{REQUEST_URI} =~ m#^/(index\.html|404\.html)?$#">
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Content-Type-Options "nosniff"
+  </If>
+  <FilesMatch "^[a-z0-9-]+-[A-Z0-9]{8}\.(js|css|woff2?)$">
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_rewrite.c>

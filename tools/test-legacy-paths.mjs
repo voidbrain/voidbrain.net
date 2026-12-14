@@ -122,11 +122,21 @@ for (let i = 0; ; i++) {
   }
 }
 
-// 4. The cases: [path, status, redirect path or null, text the body or a header must contain].
+// 4. The cases: [path, status, redirect path or null, text the body or a header must contain, header that must be
+//    absent].
 const home = ['/', 301, '/'];
 const cases = [
   ['/', 200, null, '<vb-root'],
   ['/index.html', 200, null, '<vb-root'],
+  // Security headers on the new page only (F-008); the legacy folders and /old/ keep the server default.
+  ['/', 200, null, "content-security-policy: default-src 'self'; script-src 'self';"],
+  ['/', 200, null, 'referrer-policy: strict-origin-when-cross-origin'],
+  ['/', 200, null, 'x-content-type-options: nosniff'],
+  ['/index.html', 200, null, 'content-security-policy:'],
+  ['/404.html', 200, null, 'content-security-policy:'],
+  ['/old/home', 200, null, 'OLD_INDEX', 'content-security-policy'],
+  ['/grover/', 200, null, 'LEGACY grover', 'content-security-policy'],
+  ['/grover/x.txt', 200, null, 'LEGACY FILE grover', 'x-content-type-options'],
   ...['/home', '/about', '/about/', '/about/me', '/about/work', '/About/Work', '/labs', '/labs/some-lab', '/contacts', '/contacts/', '/a/b/c'].map(
     (p) => [p, home[1], home[2]],
   ),
@@ -164,10 +174,12 @@ const cases = [
     [`/${n}/x.txt`, 200, null, `LEGACY FILE ${n}`],
   ]),
   ...LEGACY_FILES.map((n) => [`/${n}`, 200, null, `LEGACY ${n}`]),
+  // the hashed main bundle, whatever its name in this build
+  [`/${readdirSync(dist).find((f) => /^main-[A-Z0-9]{8}\.js$/.test(f))}`, 200, null, 'x-content-type-options: nosniff'],
 ];
 
 try {
-  for (const [path, status, location, contains] of cases) {
+  for (const [path, status, location, contains, absent] of cases) {
     const res = await fetch(base + path, { redirect: 'manual' });
     const body = await res.text();
     const headers = [...res.headers].map(([k, v]) => `${k}: ${v}`).join('\n');
@@ -178,6 +190,7 @@ try {
       fail(`${path}: redirects to ${where}, expected ${location}`);
     else if (contains && !body.includes(contains) && !headers.toLowerCase().includes(contains.toLowerCase()))
       fail(`${path}: response does not contain ${JSON.stringify(contains)}`);
+    else if (absent && res.headers.has(absent)) fail(`${path}: header ${absent} must be absent`);
   }
 } finally {
   server.kill();

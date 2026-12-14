@@ -40,40 +40,6 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ---
 
-### B-002
-
-**A typed `#play/` hash is ignored after load**
-
-| Signal | Priority | Status | Effort |
-|:---:|---|---|---|
-| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
-
-💻 **→ Human action required: No**<br />Verify and close on the green CI of #21 after it merges.
-
-| | |
-|---|---|
-| **Issue** | `stateFromHash` accepts a trailing slash (`#play/` opens play on load), but `fromHash` checks the raw id `play/`, finds no state and ignores the hash change. |
-| **Reproduce** | Open `/#work`, type `#play/` in the address bar: the poster stays on Work. |
-| **Check** | A committed shell test that fails before the fix passes after it: a `hashchange` to `#play/` shows play; in-page anchors such as `#poster-title` still keep the state. |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-**Next action / closure evidence:** fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): both hash paths use `hashId` from `core/states.ts`; the failing test was committed first (`37c4b47`). Every check is automated, so the merged PR's green CI verifies it. Before: found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-2), by reading `src/app/app.ts` against `src/app/core/states.ts`.
-
-**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
-
-| Field | Value |
-|---|---|
-| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "follows a typed state hash with a trailing slash (B-002)", failing before the fix |
-| Opened | 2026-12-14 |
-| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); CI · Pending (#21) |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
 ### F-002
 
 **Old URLs and legacy folders keep working**
@@ -272,6 +238,40 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 | PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (remote `origin` = `voidbrain/voidbrain.net`); [#14](https://github.com/voidbrain/voidbrain.net/pull/14) (FTPS workflows); [evidence archive](archive/evidence-2026.md#f-007) |
 | Opened | 2026-11-24 |
 | Verification | CI · 2026-12-14 · green on every merged PR (#1–#11, #14, #17, #18); Deploy · Pending; Branch protection · Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-008
+
+**Security headers for the new page**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🟡 | 🔹 P3 | Implemented | 🟢 Small |
+
+🧑 **→ Human action required: Procedure**<br />After the deploy (F-007), check the headers on the live page as [DESIGN, Legacy paths](DESIGN.md#legacy-paths) point 6 lists them.
+
+| | |
+|---|---|
+| **Issue** | The page sent no Content-Security-Policy, `Referrer-Policy` or `nosniff` header (full audit of 2026-12-14, proposal P-1, accepted by the owner the same day). |
+| **Reproduce** | `npm run build && npm run test:legacy`; after deploy, `curl -sI https://www.voidbrain.net/`. |
+| **Check** | `/`, `/index.html` and `/404.html` send the CSP, `Referrer-Policy` and `nosniff`; the bundles send `nosniff`; legacy folders and `/old/` send none of them; the page loads in a browser with no CSP violation, the 3D figure included; the same on the live host. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** built 2026-12-14 in [#22](https://github.com/voidbrain/voidbrain.net/pull/22): headers in `public/.htaccess` keyed on the request path; critical CSS inlining off, so the page has no inline script; `test:legacy` checks the headers present and absent (131 requests; a mutation that sent them everywhere failed 3 cases). Headless Chrome against the local Apache: Play rendered with the three.js canvas, no CSP violation (a planted inline script was refused, so violations are reported). Next: the live check after deploy.
+
+**Estimates:** Small remaining effort: the owner's live check. Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#22](https://github.com/voidbrain/voidbrain.net/pull/22); [audit](audits/2026-12-14-full.md) P-1 |
+| Opened | 2026-12-14 |
+| Verification | Apache · 2026-12-14 · 131 requests passed (macOS httpd); Browser · 2026-12-14 · headless Chrome, no CSP violation; Live · Pending (F-007) |
 | Reviewed | 2026-12-14 |
 
 </details>
