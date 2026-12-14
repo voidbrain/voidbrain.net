@@ -16,6 +16,7 @@ import {
   StateId,
   directionTo,
   hashFor,
+  hashId,
   isStateId,
   stateFromHash,
   stepState,
@@ -55,7 +56,7 @@ export class App {
 
   private readonly sheet = viewChild<ElementRef<HTMLElement>>('sheet');
 
-  private swipeStart: { x: number; y: number } | null = null;
+  private swipeStart: { id: number; x: number; y: number } | null = null;
 
   constructor() {
     effect(() => {
@@ -98,7 +99,7 @@ export class App {
 
   /** Only a state hash (or none) changes the state: an in-page anchor such as #poster-title must not. */
   protected fromHash(): void {
-    const id = this.doc.location.hash.replace(/^#/, '').toLowerCase();
+    const id = hashId(this.doc.location.hash);
     if (id && !isStateId(id)) return;
     const next = stateFromHash(this.doc.location.hash);
     this.slide(directionTo(this.state(), next));
@@ -128,11 +129,17 @@ export class App {
   }
 
   protected onPointerDown(e: PointerEvent): void {
-    this.swipeStart = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY };
+    this.swipeStart =
+      e.pointerType === 'mouse' ? null : { id: e.pointerId, x: e.clientX, y: e.clientY };
+  }
+
+  /** A touch the browser took over (a scroll) is no swipe: a later release must not complete it (B-001). */
+  protected onPointerCancel(): void {
+    this.swipeStart = null;
   }
 
   protected onPointerUp(e: PointerEvent): void {
-    if (!this.swipeStart) return;
+    if (!this.swipeStart || e.pointerId !== this.swipeStart.id) return;
     const delta = swipeDelta(e.clientX - this.swipeStart.x, e.clientY - this.swipeStart.y);
     this.swipeStart = null;
     if (delta) this.step(delta);

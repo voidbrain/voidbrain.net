@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T09:27:10.473Z",
+  "reviewed": "2026-12-14T10:38:54.699Z",
   "policy": "7fa0e08d7cb287a3bbdaaf60427c442967b757490b0454ddcf66830c63a696b6",
   "inputs": {
     "AGENTS.md": "bc1b31445ffe8021b8ac05900bc42c9d86668fb5ec54924753d8e32194181747",
     "docs/BACKLOG-RULES.md": "b33be4fbf690331b773fbe0f869178ee74bd76796fefb876b435ffcd323d2c0a",
     "docs/agents/angular.md": "2aba8431a3810c850ad5278b41c5bdfe6620ca93034c68e55e53a2e5e06d29f8",
     "docs/agents/architecture-review.md": "510f31a98b5d3baf8ea2a86609588c81d67b55c49918f70e9aeb05c9d9b9af5b",
-    "docs/agents/areas.md": "cc3c3b6a8a95c7215aa798787f5b89595a967935305c23e3b600214bb3106ba0",
+    "docs/agents/areas.md": "daad9876df7c6023f528ce67dc642f3b7b1e87c7a199a795c362939365051bb6",
     "docs/agents/audit-outputs.md": "72ce9e97cd1942c876b2f0aec23f1b5bdc613b332e48e6f5fca82a1ada0b5d4d",
     "docs/agents/audit.md": "b9f48b2ba0da30fbcc6d20acc4d253cc93274f155e95e05a8e122d6618f6f415",
     "docs/agents/behaviour-checks.md": "83e85b2aac7707839d4577dcca5394f41091222ccd6e2f36a2d779b74581b2ec",
@@ -126,6 +126,12 @@
       "kind": "none",
       "disposition": "no-change",
       "evidence": "Axe CI step skipped: no browser suite. check:rule-load budget warnings come from copied guides (template)."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas.md",
+      "evidence": "UI area lesson from B-001 (audit 2026-12-14): the stage swipe ends on pointercancel and only for its own pointer; covered by app.spec.ts."
     }
   ]
 }

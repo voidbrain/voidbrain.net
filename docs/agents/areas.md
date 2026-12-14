@@ -19,6 +19,7 @@ Reviewers: `mechanical-reviewer` and `design-reviewer` (`.claude/agents/`) revie
 - Lesson: the canvas is created in code, so the component's scoped CSS never reached it; on a phone (pixel ratio 3) it sized the figure box, the box resized the canvas, and the page grew to millions of pixels wide. Fixed by inline canvas styles and an absolutely positioned host; checked in iPhone 13 emulation.
 - Lesson (PR #1 review): `href="#poster-title"` fired `hashchange` and reset the poster to Work; only state hashes change the state now (`app.spec.ts`). The same review moved HUD pieces from a focusable `role="img"` to a labelled group.
 - Lesson: a change to the HUD clock froze every animation while all unit tests passed; only the browser check saw it. `clock.spec.ts` now drives frames by hand. Run the browser check after touching animation code.
+- Lesson (B-001, audit 2026-12-14): HUD pieces stop their `pointerdown` but not their `pointerup`, so the stage's swipe must end on `pointercancel` and only for the pointer that started it; otherwise a drag after a scroll switched the poster (`app.spec.ts`).
 - Lesson: a keydown can target the document itself, which has no `closest()`; the shell checks `instanceof Element` (covered by the arrow-key test in `app.spec.ts`).
 
 ## Legacy hosting
