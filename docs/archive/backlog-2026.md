@@ -9,11 +9,45 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 1 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 2 |
 <!-- archive-recap:end -->
 
 <a id="archive-week-2026-12-14"></a>
 ## Closed 2026-12-14
+
+### B-001
+
+**A HUD drag after a scroll can switch the poster on touch screens**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed: fixed in #21, checked on the owner's phone.
+
+| | |
+|---|---|
+| **Issue** | The stage keeps its swipe start after a `pointercancel` (a touch the browser took for a scroll). A HUD piece stops its own `pointerdown` but not its `pointerup`, which completes the stale swipe and switches the poster. |
+| **Reproduce** | In `app.spec.ts`: touch `pointerdown` on `.sheet`, `pointercancel`, then on `vb-wire-cube` a `pointerdown` at x 200 and `pointerup` at x 120: the poster goes from Work to Play. On a phone: scroll the poster, then drag a HUD piece sideways. |
+| **Check** | A committed shell test that fails before the fix passes after it; a swipe still switches; a HUD drag never does; on a real phone, scrolling then dragging the cube keeps the poster. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): the owner checked it on a real phone (2026-12-14: "b001 ok"), the last pending check; #21 merged with green CI. Before: fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): the stage drops its swipe on `pointercancel` and completes one only for the pointer that started it; the failing test was committed first (`37c4b47`). Next: the real-phone check. Before: found by the [full audit of 2026-12-14](../audits/2026-12-14-full.md) (A-1), confirmed with a throwaway jsdom test (not committed). Fix: reset `swipeStart` on `pointercancel` and complete a swipe only for the pointer that started it. Not yet seen on a device.
+
+**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "never completes a cancelled swipe with a HUD drag (B-001)", failing before the fix |
+| Opened | 2026-12-14 |
+| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); Real-device · 2026-12-14 · owner, own phone: passed |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
 
 ### B-002
 

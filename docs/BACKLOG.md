@@ -6,40 +6,6 @@ Current work ledger, reviewed 14 December 2026 against main `2760978`: #1–#11,
 
 Bugs (B-) and features (F-) in one list, in ID order; priority is in each record.
 
-### B-001
-
-**A HUD drag after a scroll can switch the poster on touch screens**
-
-| Signal | Priority | Status | Effort |
-|:---:|---|---|---|
-| 🟡 | 🔶 P2 | Implemented | 🟢 Small |
-
-🧑 **→ Human action required: Procedure**<br />On a phone, scroll the poster, then drag the cube sideways: the poster must stay ([Run it](../README.md#run-it), or the live site after deploy).
-
-| | |
-|---|---|
-| **Issue** | The stage keeps its swipe start after a `pointercancel` (a touch the browser took for a scroll). A HUD piece stops its own `pointerdown` but not its `pointerup`, which completes the stale swipe and switches the poster. |
-| **Reproduce** | In `app.spec.ts`: touch `pointerdown` on `.sheet`, `pointercancel`, then on `vb-wire-cube` a `pointerdown` at x 200 and `pointerup` at x 120: the poster goes from Work to Play. On a phone: scroll the poster, then drag a HUD piece sideways. |
-| **Check** | A committed shell test that fails before the fix passes after it; a swipe still switches; a HUD drag never does; on a real phone, scrolling then dragging the cube keeps the poster. |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-**Next action / closure evidence:** fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): the stage drops its swipe on `pointercancel` and completes one only for the pointer that started it; the failing test was committed first (`37c4b47`). Next: the real-phone check. Before: found by the [full audit of 2026-12-14](audits/2026-12-14-full.md) (A-1), confirmed with a throwaway jsdom test (not committed). Fix: reset `swipeStart` on `pointercancel` and complete a swipe only for the pointer that started it. Not yet seen on a device.
-
-**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
-
-| Field | Value |
-|---|---|
-| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "never completes a cancelled swipe with a HUD drag (B-001)", failing before the fix |
-| Opened | 2026-12-14 |
-| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); Real-device · Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
 ### F-002
 
 **Old URLs and legacy folders keep working**
@@ -229,7 +195,7 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** Owner, 2026-12-14: "cannot use ftp"; the answer for a manual upload was the [deploy steps](DESIGN.md#deploy-steps) in the host's file manager. DESIGN, README and the #14 workflows still name FTPS, and [#16](https://github.com/voidbrain/voidbrain.net/pull/16) (FTPS check fix) is open: the owner decides whether manual upload replaces FTPS. Branch protection for `main` is still the owner's setting. Dependabot watches the pinned actions (#17, #18). Earlier evidence: [archive](archive/evidence-2026.md#f-007).
+**Next action / closure evidence:** Owner, 2026-12-14: talking with the host's help desk about upload access; the deploy method waits for that answer. Owner, 2026-12-14: "cannot use ftp"; the answer for a manual upload was the [deploy steps](DESIGN.md#deploy-steps) in the host's file manager. DESIGN, README and the #14 workflows still name FTPS, and [#16](https://github.com/voidbrain/voidbrain.net/pull/16) (FTPS check fix) is open: the owner decides whether manual upload replaces FTPS. Branch protection for `main` is still the owner's setting. Dependabot watches the pinned actions (#17, #18). Earlier evidence: [archive](archive/evidence-2026.md#f-007).
 
 **Estimates:** Small remaining effort, about 1 agent hour to align DESIGN, README and the workflows with the owner's deploy method; the rest is the owner's settings. Reassessed 2026-12-14; not acceptance evidence.
 
@@ -297,7 +263,7 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** built 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): Playwright 1.66 against `ng serve --configuration production`, desktop and Pixel 7 Chromium; `e2e/site.spec.ts` with the axe pass per state (`tools/axe-routes.mjs`, after the switch slide settles), buttons, hash and back button, arrow keys, real touch swipes through CDP, the figure loading with no console error; CI job `e2e` after `check`. Locally 8 pass, 3 skip by device; the axe pass fails on desktop `/#work`: the decorative mark `NO_REAL_DATA` (white on `#a6ff00`, 1.24:1, 7 px), in the `aria-hidden` marks layer. Owner, 2026-12-14: "Leave it as it is": the marks keep their colours and the axe pass does not measure contrast on `.mark` ([decision](decisions/decorative-marks-contrast.md)); locally 9 pass, 3 skip by device. A browser test for B-001's scroll then drag was dropped: it passed without the fix too (Chrome cancels no pointer on a synthetic vertical pan), so it proved nothing.
+**Next action / closure evidence:** built 2026-12-14 in [#23](https://github.com/voidbrain/voidbrain.net/pull/23): Playwright 1.66 against `ng serve --configuration production`, desktop and Pixel 7 Chromium; `e2e/site.spec.ts` with the axe pass per state (`tools/axe-routes.mjs`, after the switch slide settles), buttons, hash and back button, arrow keys, real touch swipes through CDP, the figure loading with no console error; CI job `e2e` after `check`. Locally 8 pass, 3 skip by device; the axe pass fails on desktop `/#work`: the decorative mark `NO_REAL_DATA` (white on `#a6ff00`, 1.24:1, 7 px), in the `aria-hidden` marks layer. Owner, 2026-12-14: "Leave it as it is": the marks keep their colours and the axe pass does not measure contrast on `.mark` ([decision](decisions/decorative-marks-contrast.md)); locally 9 pass, 3 skip by device. A browser test for B-001 was dropped: it passed without the fix too (DESIGN, "Tests").
 
 **Estimates:** Small remaining effort: the CI run. Estimated 2026-12-14; not acceptance evidence.
 
