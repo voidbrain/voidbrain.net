@@ -9,11 +9,45 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 0 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 1 | 1 |
 <!-- archive-recap:end -->
 
 <a id="archive-week-2026-12-14"></a>
 ## Closed 2026-12-14
+
+### B-002
+
+**A typed `#play/` hash is ignored after load**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed: fixed in #21, verified by its green CI.
+
+| | |
+|---|---|
+| **Issue** | `stateFromHash` accepts a trailing slash (`#play/` opens play on load), but `fromHash` checks the raw id `play/`, finds no state and ignores the hash change. |
+| **Reproduce** | Open `/#work`, type `#play/` in the address bar: the poster stays on Work. |
+| **Check** | A committed shell test that fails before the fix passes after it: a `hashchange` to `#play/` shows play; in-page anchors such as `#poster-title` still keep the state. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14 in [#22](https://github.com/voidbrain/voidbrain.net/pull/22): #21 merged with green CI (`CI`, run 49267219730), which ran the B-002 test. Before: fixed in [#21](https://github.com/voidbrain/voidbrain.net/pull/21): both hash paths use `hashId` from `core/states.ts`; the failing test was committed first (`37c4b47`). Every check is automated, so the merged PR's green CI verifies it. Before: found by the [full audit of 2026-12-14](../audits/2026-12-14-full.md) (A-2), by reading `src/app/app.ts` against `src/app/core/states.ts`.
+
+**Estimates:** Small remaining effort, under an hour with the test. Estimated 2026-12-14; not acceptance evidence.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#20](https://github.com/voidbrain/voidbrain.net/pull/20) (audit); [#21](https://github.com/voidbrain/voidbrain.net/pull/21) (fix); Test: `app.spec.ts` "follows a typed state hash with a trailing slash (B-002)", failing before the fix |
+| Opened | 2026-12-14 |
+| Verification | Unit · 2026-12-14 · failed before the fix, passes after (41 tests); CI · 2026-12-14 · green on #21 |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
 
 ### F-001
 
