@@ -122,6 +122,10 @@ for (let i = 0; ; i++) {
   }
 }
 
+// The new page's Content-Security-Policy, whole, as public/.htaccess sends it (F-008): a dropped or widened directive
+// fails the cases that use it.
+const CSP =
+  "content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 // 4. The cases: [path, status, redirect path or null, text the body or a header must contain, header that must be
 //    absent].
 const home = ['/', 301, '/'];
@@ -129,11 +133,14 @@ const cases = [
   ['/', 200, null, '<vb-root'],
   ['/index.html', 200, null, '<vb-root'],
   // Security headers on the new page only (F-008); the legacy folders and /old/ keep the server default.
-  ['/', 200, null, "content-security-policy: default-src 'self'; script-src 'self';"],
+  ['/', 200, null, CSP],
   ['/', 200, null, 'referrer-policy: strict-origin-when-cross-origin'],
   ['/', 200, null, 'x-content-type-options: nosniff'],
-  ['/index.html', 200, null, 'content-security-policy:'],
-  ['/404.html', 200, null, 'content-security-policy:'],
+  ['/index.html', 200, null, CSP],
+  ['/404.html', 200, null, CSP],
+  // a missing file anywhere is answered with the new 404 page (ErrorDocument), so it carries the page's headers
+  ['/x.png', 404, null, CSP],
+  ['/grover/missing.png', 404, null, CSP],
   ['/old/home', 200, null, 'OLD_INDEX', 'content-security-policy'],
   ['/grover/', 200, null, 'LEGACY grover', 'content-security-policy'],
   ['/grover/x.txt', 200, null, 'LEGACY FILE grover', 'x-content-type-options'],

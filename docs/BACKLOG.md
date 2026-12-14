@@ -258,12 +258,12 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 |---|---|
 | **Issue** | The page sent no Content-Security-Policy, `Referrer-Policy` or `nosniff` header (full audit of 2026-12-14, proposal P-1, accepted by the owner the same day). |
 | **Reproduce** | `npm run build && npm run test:legacy`; after deploy, `curl -sI https://www.voidbrain.net/`. |
-| **Check** | `/`, `/index.html` and `/404.html` send the CSP, `Referrer-Policy` and `nosniff`; the bundles send `nosniff`; legacy folders and `/old/` send none of them; the page loads in a browser with no CSP violation, the 3D figure included; the same on the live host. |
+| **Check** | `/`, `/index.html` and `/404.html` send the CSP, `Referrer-Policy` and `nosniff`; the bundles send `nosniff`; legacy folders' pages and `/old/` send none of them, and a 404 anywhere (the new 404 page) sends the CSP; the page loads in a browser with no CSP violation, the 3D figure included; the same on the live host. |
 
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** built 2026-12-14 in [#22](https://github.com/voidbrain/voidbrain.net/pull/22): headers in `public/.htaccess` keyed on the request path; critical CSS inlining off, so the page has no inline script; `test:legacy` checks the headers present and absent (131 requests; a mutation that sent them everywhere failed 3 cases). Headless Chrome against the local Apache: Play rendered with the three.js canvas, no CSP violation (a planted inline script was refused, so violations are reported). Next: the live check after deploy.
+**Next action / closure evidence:** built 2026-12-14 in [#22](https://github.com/voidbrain/voidbrain.net/pull/22): headers in `public/.htaccess` keyed on the request path; critical CSS inlining off, so the page has no inline script; `test:legacy` checks the headers present and absent (133 requests; a mutation that sent them everywhere failed 3 cases). Headless Chrome against the local Apache: Play rendered with the three.js canvas, no CSP violation (a planted inline script was refused, so violations are reported). Review: design-reviewer, fresh context, no blockers; its two should-fix items (whole-policy assertions, 404 responses tested and documented) and the `.glb` note are in #22. Next: the live check after deploy.
 
 **Estimates:** Small remaining effort: the owner's live check. Estimated 2026-12-14; not acceptance evidence.
 
@@ -271,7 +271,7 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 |---|---|
 | PR / evidence | [#22](https://github.com/voidbrain/voidbrain.net/pull/22); [audit](audits/2026-12-14-full.md) P-1 |
 | Opened | 2026-12-14 |
-| Verification | Apache · 2026-12-14 · 131 requests passed (macOS httpd); Browser · 2026-12-14 · headless Chrome, no CSP violation; Live · Pending (F-007) |
+| Verification | Apache · 2026-12-14 · 133 requests passed (macOS httpd); Browser · 2026-12-14 · headless Chrome, no CSP violation; Live · Pending (F-007) |
 | Reviewed | 2026-12-14 |
 
 </details>
