@@ -1,44 +1,10 @@
 # voidbrain.net backlog
 
-Current work ledger, reviewed 24 November 2026 against main `0aa5941` (empty initial commit; this change on `harness/agent-harness`). [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
+Current work ledger, reviewed 14 December 2026 against main `903014a`: #1–#11, #14, #17 and #18 merged, each with green CI; #12, #13, #15 and #16 open. [Rules](BACKLOG-RULES.md) · [Archive](archive/README.md) · [Reading the records](#how-to-use-this-file).
 
 ## Work items
 
 Bugs (B-) and features (F-) in one list, in ID order; priority is in each record.
-
-### F-001
-
-**Apply the agent harness (v10.9.0)**
-
-| Signal | Priority | Status | Effort |
-|:---:|---|---|---|
-| 🟡 | 🔶 P2 | Implemented | 🟢 Small |
-
-🧑 **→ Human action required: Procedure**<br />Review [#1](https://github.com/voidbrain/voidbrain.net/pull/1) and its [baseline audit](audits/2026-11-24-harness-baseline.md), then merge it.
-
-| | |
-|---|---|
-| **Issue** | The new project needs the shared harness: AGENTS, backlog, style guide, checks, lint, formatter and CI. |
-| **Reproduce** | On `harness/agent-harness`: `nvm use`, `npm ci`, then the commands in the [baseline audit](audits/2026-11-24-harness-baseline.md), "Checks run". |
-| **Check** | Every check in the audit passes locally; no `{{` placeholder or harness note remains; the first CI run on GitHub passes (after F-007). |
-
-<details>
-<summary>Next action, estimates and PR history</summary>
-
-**Next action / closure evidence:** applied on 2026-11-24 to a fresh Angular 22.3 scaffold from template v10.9.0 (`75d59b9`); local checks recorded in the baseline audit. Committed on `harness/agent-harness` as `ea46ffa` on top of the empty `main` root `0aa5941`; the audit manifest names `ea46ffa` as its baseline. Copied files match v10.9.0 (`check-harness`). Before the merge, the adapted files get an independent fresh-context review (`design-reviewer`), as `check:freshness` asks for a branch that changes harness files; impact row `style-tokens` is satisfied (no tokens yet, the style guide says so) and the legacy-folder coupling is owned by F-002. Verified when the owner has merged it and the first CI run on GitHub (F-007) is green.
-
-**Estimates:** Small remaining effort: owner review and merge, then one CI run. Estimated 2026-11-24; not acceptance evidence.
-
-| Field | Value |
-|---|---|
-| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (harness `ea46ffa`, manifest `b9194fb`); [baseline audit](audits/2026-11-24-harness-baseline.md) |
-| Opened | 2026-11-24 |
-| Verification | Unit + lint + build · 2026-11-24 · local run passed (audit); CI · Pending (F-007) |
-| Reviewed | 2026-11-24 |
-
-</details>
-
----
 
 ### F-002
 
@@ -67,8 +33,8 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 |---|---|
 | PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1); mutation check: a broken redirect rule fails 11 of the Apache cases; Review: fresh-context agent (Opus), 2026-11-24, 10 findings; fixed in [#1](https://github.com/voidbrain/voidbrain.net/pull/1): dotfiles in legacy folders, `/old/api`, cache scope; directory listing left to the live check (F-007) |
 | Opened | 2026-11-24 |
-| Verification | Apache · 2026-11-24 · 122 requests passed on macOS httpd 2.4.67 and in CI (Ubuntu apache2) on #1; Human (live) · Pending |
-| Reviewed | 2026-11-24 |
+| Verification | Apache · 2026-11-24 · 122 requests passed on macOS httpd 2.4.67 and in CI (Ubuntu apache2) on #1; CI · 2026-12-14 · Apache test green on every merged PR since #1; Human (live) · Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -99,10 +65,10 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1); Review: fresh-context agent (Opus), 2026-11-24; fixed in #1: skip link reset the poster, focus lost on switch (failing tests first confirmed); [#2](https://github.com/voidbrain/voidbrain.net/pull/2): owner review changes |
+| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1); Review: fresh-context agent (Opus), 2026-11-24; fixed in #1: skip link reset the poster, focus lost on switch (failing tests first confirmed); [#2](https://github.com/voidbrain/voidbrain.net/pull/2) to [#10](https://github.com/voidbrain/voidbrain.net/pull/10): owner review changes |
 | Opened | 2026-11-24 |
-| Verification | Unit · 2026-11-24 · 30 tests passed (state model, shell across hash, buttons, keys, skip link, focus); Browser · 2026-11-24 · agent check in Chrome 1440 × 900 and iPhone 13 emulation: render, no overflow, click, arrow, back button, reduced motion; Browser · 2026-11-24 · #2 layouts in Chrome 1440 × 900 (each sheet fits: 757–772 px of 900) and iPhone 13 (no horizontal scroll), no console errors; Human · Pending |
-| Reviewed | 2026-11-24 |
+| Verification | Unit · 2026-11-24 · 30 tests passed (state model, shell across hash, buttons, keys, skip link, focus); Browser · 2026-11-24 · agent check in Chrome 1440 × 900 and iPhone 13 emulation: render, no overflow, click, arrow, back button, reduced motion; Browser · 2026-11-24 · #2 layouts in Chrome 1440 × 900 (each sheet fits: 757–772 px of 900) and iPhone 13 (no horizontal scroll), no console errors; CI · 2026-11-24 · green on #2–#10; Human · Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -133,10 +99,10 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (placeholder) |
+| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (placeholder); [#3](https://github.com/voidbrain/voidbrain.net/pull/3), [#4](https://github.com/voidbrain/voidbrain.net/pull/4): style tests; [#5](https://github.com/voidbrain/voidbrain.net/pull/5): scan test removed |
 | Opened | 2026-11-24 |
-| Verification | Browser · 2026-11-24 · placeholder renders in Chrome (SwiftShader) desktop and iPhone 13 emulation, no console errors; Real-device · Pending |
-| Reviewed | 2026-11-24 |
+| Verification | Browser · 2026-11-24 · placeholder renders in Chrome (SwiftShader) desktop and iPhone 13 emulation, no console errors; Real-device · Pending; CI · 2026-11-24 · green on #3–#5 |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -167,10 +133,10 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#2](https://github.com/voidbrain/voidbrain.net/pull/2): new pieces; [#1](https://github.com/voidbrain/voidbrain.net/pull/1); Review: fresh-context agent (Opus), 2026-11-24; fixed in #1: focusable `role="img"` with keys → labelled group, chart `pointercancel`, frozen clock schedules no frames, WebGL context loss |
+| PR / evidence | [#11](https://github.com/voidbrain/voidbrain.net/pull/11): topo map, artificial horizon; [#2](https://github.com/voidbrain/voidbrain.net/pull/2): new pieces; [#1](https://github.com/voidbrain/voidbrain.net/pull/1); Review: fresh-context agent (Opus), 2026-11-24; fixed in #1: focusable `role="img"` with keys → labelled group, chart `pointercancel`, frozen clock schedules no frames, WebGL context loss |
 | Opened | 2026-11-24 |
-| Verification | Unit · 2026-11-24 · generator and clock specs and the decorative-group test passed; Unit · 2026-11-24 · #2: Life (B3/S23, wrap), terrain, cube and radar generator specs, 36 tests passed; Browser · 2026-11-24 · agent check: chart moves, and stops with reduced motion; Human · Pending |
-| Reviewed | 2026-11-24 |
+| Verification | Unit · 2026-11-24 · generator and clock specs and the decorative-group test passed; Unit · 2026-11-24 · #2: Life (B3/S23, wrap), terrain, cube and radar generator specs, 36 tests passed; Browser · 2026-11-24 · agent check: chart moves, and stops with reduced motion; CI · 2026-11-24 · green on #2 and #11; Human · Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -203,8 +169,8 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 |---|---|
 | PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1); [#2](https://github.com/voidbrain/voidbrain.net/pull/2): three display faces, tones |
 | Opened | 2026-11-24 |
-| Verification | Documentation · 2026-11-24 · tokens and contrast computed and listed; Browser · 2026-11-24 · agent screenshots of the three states; Human · Pending |
-| Reviewed | 2026-11-24 |
+| Verification | Documentation · 2026-11-24 · tokens and contrast computed and listed; Browser · 2026-11-24 · agent screenshots of the three states; CI · 2026-11-24 · green on #2–#4; Human · Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -216,9 +182,9 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 | Signal | Priority | Status | Effort |
 |:---:|---|---|---|
-| 🔴 | 🔺 P1 | Open | 🟡 Medium |
+| 🔴 | 🔺 P1 | Open | 🟢 Small |
 
-🧑 **→ Human action required: Decision**<br />Choose the upload method and the branch protection for `main`, in [design](DESIGN.md#open-decisions).
+🧑 **→ Human action required: Decision**<br />Choose manual upload or FTPS as the deploy method, and the branch protection for `main`, in [design](DESIGN.md#open-decisions).
 
 | | |
 |---|---|
@@ -229,16 +195,16 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 <details>
 <summary>Next action, estimates and PR history</summary>
 
-**Next action / closure evidence:** 2026-11-25: the owner set the secrets `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` and chose FTP with explicit TLS. #14 adds `tools/ftps.sh` and two manual workflows (Deploy: check, dry-run, upload; Copy the old site into old/: size, copy), never deleting, printing no server file names (public logs); `upload` refuses until `old/.copy-complete` exists (written last by `copy`). Review of #14 (design-reviewer, Opus, 2026-11-25): 1 blocker, 3 should-fix, 2 notes, all fixed in #14: completion marker instead of `old/index.php`, lftp messages kept out of the public log, dry-run failures no longer read as 0 files, upload and copy only from `main`, a network failure never read as "missing", the copy skips only the top-level `old/`, `index.html` uploaded last. Not verifiable without the host: lftp's dry-run line format and the server's "no such file" wording, checked on the first runs. Next, after #14 merges: run Deploy `check`, set the variable `FTP_DIR` (owner's setting), then with the owner's approval `copy`, `dry-run`, `upload`, and the checks in DESIGN "Deploy steps" (directory listing included). Earlier: owner chose `https://github.com/voidbrain/voidbrain.net` on 2026-11-24 and will provide FTP access; the deploy job reads it from repository secrets, never from the repository or the chat. Directory listing on the host (review of #1) is checked at the first deploy before adding `Options -Indexes`. That repository held the earlier Angular attempt (`main` at `ca13761`, GitHub Pages from `gh-pages`), with history unrelated to this one; it is joined by a merge commit whose content is this project, opened as a PR, so nothing is force-pushed and the old history stays. Its old workflows (`gh-pages.yml`, `node.js.yml`) leave `main` with that merge; the `gh-pages` branch and its Pages site are untouched. Next: CI green on the PR, the owner merges, then the upload method and branch protection (owner settings).
+**Next action / closure evidence:** Owner, 2026-12-14: "cannot use ftp"; the answer for a manual upload was the [deploy steps](DESIGN.md#deploy-steps) in the host's file manager. DESIGN, README and the #14 workflows still name FTPS, and [#16](https://github.com/voidbrain/voidbrain.net/pull/16) (FTPS check fix) is open: the owner decides whether manual upload replaces FTPS. Branch protection for `main` is still the owner's setting. Dependabot watches the pinned actions (#17, #18). Earlier evidence: [archive](archive/evidence-2026.md#f-007).
 
-**Estimates:** Medium remaining effort, about 2–3 agent hours for the upload script or job, plus the owner's settings. Reassessed 2026-11-24; not acceptance evidence.
+**Estimates:** Small remaining effort, about 1 agent hour to align DESIGN, README and the workflows with the owner's deploy method; the rest is the owner's settings. Reassessed 2026-12-14; not acceptance evidence.
 
 | Field | Value |
 |---|---|
-| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (remote `origin` = `voidbrain/voidbrain.net`) |
+| PR / evidence | [#1](https://github.com/voidbrain/voidbrain.net/pull/1) (remote `origin` = `voidbrain/voidbrain.net`); [#14](https://github.com/voidbrain/voidbrain.net/pull/14) (FTPS workflows); [evidence archive](archive/evidence-2026.md#f-007) (moved in [#19](https://github.com/voidbrain/voidbrain.net/pull/19)) |
 | Opened | 2026-11-24 |
-| Verification | Pending |
-| Reviewed | 2026-11-24 |
+| Verification | CI · 2026-12-14 · green on every merged PR (#1–#11, #14, #17, #18); Deploy · Pending; Branch protection · Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -246,7 +212,7 @@ Bugs (B-) and features (F-) in one list, in ID order; priority is in each record
 
 ## Other changes
 
-- 2026-12-14, [#17](https://github.com/voidbrain/voidbrain.net/pull/17): harness reconciled from v10.9.0 to v14.1.0. Copied files match the tag; adapted files merged from the template diff; STYLE-GUIDE "UI families" filled from the site's own parts; Dependabot for pinned actions (owner, 2026-12-14). Not adopted: the shared UI library and its baseline ([decision](decisions/no-shared-ui-library.md)); the axe CI step (no browser suite). Review: design-reviewer, fresh context, no blockers; its fixes are in the PR. Verification: CI pending.
+- 2026-12-14, [#17](https://github.com/voidbrain/voidbrain.net/pull/17): harness reconciled from v10.9.0 to v14.1.0. Copied files match the tag; adapted files merged from the template diff; STYLE-GUIDE "UI families" filled from the site's own parts; Dependabot for pinned actions (owner, 2026-12-14). Not adopted: the shared UI library and its baseline ([decision](decisions/no-shared-ui-library.md)); the axe CI step (no browser suite). Review: design-reviewer, fresh context, no blockers; its fixes are in the PR. Verification: CI green, merged 2026-12-14; Dependabot's first PR, [#18](https://github.com/voidbrain/voidbrain.net/pull/18) (`setup-node` v7.2.0 in `deploy.yml`), merged with green CI.
 
 ## How to use this file
 

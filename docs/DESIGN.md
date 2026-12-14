@@ -85,7 +85,7 @@ Expected result: the model loads in <https://gltf-viewer.donmccurdy.com/> withou
 
 The owner decides these; each is a 🧑 Decision in [the backlog](BACKLOG.md).
 
-- **F-007**: whether `main` gets branch protection with the `CI` workflow required, and when deploys may run on their own after green CI (the upload method is decided: FTPS from manual workflows). The code is on GitHub at `voidbrain/voidbrain.net` (owner, 2026-11-24); its earlier Angular attempt stays in the history and on the `gh-pages` branch.
+- **F-007**: whether `main` gets branch protection with the `CI` workflow required, and when deploys may run on their own after green CI (the upload method is open again: FTPS from manual workflows was chosen on 2026-11-25, but the owner reported on 2026-12-14 that FTP cannot be used; manual upload or FTPS is the owner's choice). The code is on GitHub at `voidbrain/voidbrain.net` (owner, 2026-11-24); its earlier Angular attempt stays in the history and on the `gh-pages` branch.
 
 ## Tests
 
